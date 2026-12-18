@@ -1,13 +1,13 @@
-﻿Masal,Toplam_Kelime,Kelime_Cesitliligi
-Hüsnü Yusuf,640,65.95
-Öksüz Kız,383,73.86
-Zümrüdüanka,637,69.95
-Keloğlan ile Padişahın Kızı,566,72.3
-Dört Öğüt,622,68.98
-İnatçı Horoz,474,66.99
-Kurnaz Kurt,541,72.35
-Gökten Düşen Üç Elma,405,75.07
-Limon Kız,1074,62.35
-Kabak Gelin,301,76.23
-Altın Saçlı Kız,551,72.44
-Keloğlan Hiç Alıyor,971,48.56
+﻿Masal,Toplam_Kelime,Benzersiz_Kelime,Kelime_Cesitliligi
+Hüsnü Yusuf,640,370,65.95
+Öksüz Kız,383,243,73.86
+Zümrüdüanka,637,391,69.95
+Keloğlan ile Padişahın Kızı,566,355,72.3
+Dört Öğüt,622,367,68.98
+İnatçı Horoz,474,280,66.99
+Kurnaz Kurt,541,327,72.35
+Gökten Düşen Üç Elma,405,259,75.07
+Limon Kız,1074,583,62.35
+Kabak Gelin,301,202,76.23
+Altın Saçlı Kız,551,347,72.44
+Keloğlan Hiç Alıyor,971,389,48.56
