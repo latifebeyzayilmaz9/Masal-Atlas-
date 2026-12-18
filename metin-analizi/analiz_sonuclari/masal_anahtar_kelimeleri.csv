@@ -1,0 +1,121 @@
+﻿Masal,Anahtar_Kelime,TF_IDF_Skoru
+Hüsnü Yusuf,yusuf,0.3818
+Hüsnü Yusuf,hüsnü,0.3818
+Hüsnü Yusuf,genç,0.2304
+Hüsnü Yusuf,güvercin,0.1639
+Hüsnü Yusuf,kız,0.1614
+Hüsnü Yusuf,peri,0.1591
+Hüsnü Yusuf,kırk,0.1572
+Hüsnü Yusuf,delikanlı,0.1366
+Hüsnü Yusuf,delikanlıya,0.1273
+Hüsnü Yusuf,gelin,0.1207
+Öksüz Kız,üvey,0.3775
+Öksüz Kız,kız,0.2926
+Öksüz Kız,anne,0.2892
+Öksüz Kız,öksüz,0.2359
+Öksüz Kız,ineğin,0.1887
+Öksüz Kız,inek,0.1621
+Öksüz Kız,ekmeği,0.1415
+Öksüz Kız,ayağına,0.1216
+Öksüz Kız,yardım,0.1074
+Öksüz Kız,küçük,0.1074
+Zümrüdüanka,şehzade,0.6242
+Zümrüdüanka,zümrüdüanka,0.2725
+Zümrüdüanka,küçük,0.1378
+Zümrüdüanka,yeryüzüne,0.1211
+Zümrüdüanka,şehzadenin,0.104
+Zümrüdüanka,kız,0.1024
+Zümrüdüanka,kuş,0.0908
+Zümrüdüanka,kuyunun,0.0908
+Zümrüdüanka,yavruları,0.0908
+Zümrüdüanka,yukarı,0.0908
+Keloğlan ile Padişahın Kızı,keloğlan,0.4711
+Keloğlan ile Padişahın Kızı,nedir,0.1552
+Keloğlan ile Padişahın Kızı,kimi,0.1552
+Keloğlan ile Padişahın Kızı,soru,0.1552
+Keloğlan ile Padişahın Kızı,kırk,0.1438
+Keloğlan ile Padişahın Kızı,saraya,0.1321
+Keloğlan ile Padişahın Kızı,padişah,0.1205
+Keloğlan ile Padişahın Kızı,demiş,0.1194
+Keloğlan ile Padişahın Kızı,soruya,0.1164
+Keloğlan ile Padişahın Kızı,şehzadeler,0.1164
+Dört Öğüt,adam,0.4152
+Dört Öğüt,ağa,0.2511
+Dört Öğüt,bilmediğin,0.1435
+Dört Öğüt,öğüdüm,0.1435
+Dört Öğüt,aslını,0.1435
+Dört Öğüt,öğüdü,0.1435
+Dört Öğüt,onu,0.1419
+Dört Öğüt,demiş,0.1419
+Dört Öğüt,öğüt,0.1232
+Dört Öğüt,önce,0.1113
+İnatçı Horoz,horoz,0.6911
+İnatçı Horoz,etmiş,0.1746
+İnatçı Horoz,kavalını,0.1571
+İnatçı Horoz,ineğini,0.1571
+İnatçı Horoz,gelini,0.1349
+İnatçı Horoz,verdim,0.1257
+İnatçı Horoz,aldım,0.1257
+İnatçı Horoz,dikeni,0.1257
+İnatçı Horoz,mangalımı,0.1257
+İnatçı Horoz,ev,0.1257
+Kurnaz Kurt,kurt,0.436
+Kurnaz Kurt,köylüler,0.327
+Kurnaz Kurt,kurdu,0.218
+Kurnaz Kurt,köy,0.218
+Kurnaz Kurt,et,0.193
+Kurnaz Kurt,dağın,0.156
+Kurnaz Kurt,kurda,0.1453
+Kurnaz Kurt,hayvanları,0.1248
+Kurnaz Kurt,yedi,0.1248
+Kurnaz Kurt,eşekle,0.109
+Gökten Düşen Üç Elma,padişahın,0.2337
+Gökten Düşen Üç Elma,yarısını,0.2162
+Gökten Düşen Üç Elma,eşi,0.1857
+Gökten Düşen Üç Elma,filiz,0.1622
+Gökten Düşen Üç Elma,gün,0.1506
+Gökten Düşen Üç Elma,dalları,0.1393
+Gökten Düşen Üç Elma,güzel,0.1287
+Gökten Düşen Üç Elma,ağacın,0.123
+Gökten Düşen Üç Elma,diğer,0.123
+Gökten Düşen Üç Elma,elma,0.122
+Limon Kız,limon,0.5487
+Limon Kız,şehzade,0.4062
+Limon Kız,kız,0.3627
+Limon Kız,su,0.1417
+Limon Kız,hizmetçi,0.1324
+Limon Kız,limonu,0.0946
+Limon Kız,saraya,0.0902
+Limon Kız,kadın,0.0853
+Limon Kız,ağacı,0.0812
+Limon Kız,güzel,0.0721
+Kabak Gelin,geçerim,0.324
+Kabak Gelin,keloğlan,0.2868
+Kabak Gelin,yanına,0.18
+Kabak Gelin,halıları,0.162
+Kabak Gelin,aldığım,0.162
+Kabak Gelin,gelinin,0.162
+Kabak Gelin,geliyor,0.162
+Kabak Gelin,kaçarım,0.162
+Kabak Gelin,kabak,0.162
+Kabak Gelin,deyip,0.162
+Altın Saçlı Kız,başak,0.3376
+Altın Saçlı Kız,annesi,0.3376
+Altın Saçlı Kız,kadının,0.1933
+Altın Saçlı Kız,kadın,0.1903
+Altın Saçlı Kız,kötü,0.15
+Altın Saçlı Kız,onlara,0.1423
+Altın Saçlı Kız,genç,0.1358
+Altın Saçlı Kız,saçlarını,0.1288
+Altın Saçlı Kız,kızın,0.1269
+Altın Saçlı Kız,artık,0.1158
+Keloğlan Hiç Alıyor,keloğlan,0.5014
+Keloğlan Hiç Alıyor,çevire,0.1607
+Keloğlan Hiç Alıyor,kafasından,0.1429
+Keloğlan Hiç Alıyor,of,0.1429
+Keloğlan Hiç Alıyor,uçurmuş,0.1429
+Keloğlan Hiç Alıyor,sızısı,0.1429
+Keloğlan Hiç Alıyor,neler,0.1429
+Keloğlan Hiç Alıyor,telâşından,0.1429
+Keloğlan Hiç Alıyor,dayağı,0.1429
+Keloğlan Hiç Alıyor,acısı,0.1429
