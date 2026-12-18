@@ -796,3 +796,113 @@ document.getElementById("sonraki-masal")
       }
 
     });
+
+     // MASALA ÖZEL ETKİLEŞİMLİ ANALİZ BAŞLANGICI
+
+(async function () {
+
+    const secim = document.getElementById("analiz-masal-sec");
+
+    if (!secim) return;
+
+    const klasor = "metin-analizi/analiz_sonuclari/";
+
+    // CSV verilerinin okunması
+    async function csvOku(dosya) {
+        const yanit = await fetch(klasor + dosya);
+
+        if (!yanit.ok) {
+            throw new Error("Dosya okunamadı: " + dosya);
+        }
+
+        const metin = await yanit.text();
+
+        return metin
+            .replace(/^\uFEFF/, "")
+            .trim()
+            .split(/\r?\n/)
+            .slice(1)
+            .map(satir => satir.split(","));
+    }
+
+    try {
+
+        // Python ile oluşturulan analiz verileri
+        const [istatistikler, anahtarKelimeler] =
+            await Promise.all([
+                csvOku("masal_istatistikleri.csv"),
+                csvOku("masal_anahtar_kelimeleri.csv")
+            ]);
+
+        function analiziGuncelle() {
+
+            const masalNo = secim.value;
+            const masalAdi =
+                secim.options[secim.selectedIndex].text.trim();
+
+            const veri = istatistikler.find(
+                satir => satir[0].trim() === masalAdi
+            );
+
+            // Masal başlığı
+            document.getElementById(
+                "analiz-masal-baslik"
+            ).textContent = masalAdi;
+
+            // İstatistiklerin güncellenmesi
+            document.getElementById(
+                "analiz-kelime-sayisi"
+            ).textContent = veri ? veri[1] : "—";
+
+            document.getElementById(
+                "analiz-benzersiz-kelime"
+            ).textContent = veri ? veri[2] : "—";
+
+            document.getElementById(
+                "analiz-kelime-cesitliligi"
+            ).textContent = veri
+                ? "%" + Number(veri[3]).toLocaleString("tr-TR")
+                : "—";
+
+            // TF-IDF anahtar kelimeleri
+            const kelimeAlani = document.getElementById(
+                "analiz-anahtar-kelimeler"
+            );
+
+            kelimeAlani.innerHTML = "";
+
+            anahtarKelimeler
+                .filter(satir => satir[0].trim() === masalAdi)
+                .forEach(satir => {
+                    const etiket = document.createElement("span");
+                    etiket.textContent = satir[1];
+                    kelimeAlani.appendChild(etiket);
+                });
+
+            // Masala ait kelime bulutu
+            const bulut = document.getElementById(
+                "analiz-kelime-bulutu"
+            );
+
+            const dosyaNo = String(masalNo).padStart(2, "0");
+
+            bulut.src =
+                "metin-analizi/kelime_bulutlari/masal_" +
+                dosyaNo + ".png";
+
+            bulut.alt = masalAdi + " kelime bulutu";
+        }
+
+        // Kullanıcı farklı bir masal seçtiğinde
+        secim.addEventListener("change", analiziGuncelle);
+
+        // Sayfa ilk açıldığında
+        analiziGuncelle();
+
+    } catch (hata) {
+        console.error("Masal analizi yüklenemedi:", hata);
+    }
+
+})();
+
+// MASALA ÖZEL ETKİLEŞİMLİ ANALİZ SONU

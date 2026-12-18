@@ -520,7 +520,194 @@
 
 
 </section>
+<!-- MASALLARIN İZİNDE - METİN ANALİZİ -->
+<section id="masal-analizi" class="masal-analizi">
 
+    <div class="analiz-baslik">
+        <span class="analiz-ust-baslik">
+            Masal Atlası · Keşif
+        </span>
+
+        <h2>Masalların İzinde</h2>
+
+        <p>
+            Her masal, kelimelerin ardında saklanan
+            kendine özgü bir dünya taşır. Anadolu'nun
+            masallarını bu kez kelimeler, ortak izler
+            ve anlatılar üzerinden keşfet.
+        </p>
+    </div>
+
+    <!-- Genel kelime analizi -->
+    <div class="analiz-bolum">
+        <h3>Kelimelerin Dünyası</h3>
+
+        <p>
+            On iki masalın sözcük dünyasına yakından
+            bakarak en sık kullanılan kelimeleri keşfet.
+        </p>
+
+        <div class="analiz-grid">
+
+            <article class="analiz-kart">
+                <h4>Genel Kelime Bulutu</h4>
+                <img
+                    src="metin-analizi/grafikler/genel_kelime_bulutu.png"
+                    alt="Masalların genel kelime bulutu"
+                    loading="lazy">
+            </article>
+
+            <article class="analiz-kart">
+                <h4>En Sık Kullanılan Kelimeler</h4>
+                <img
+                    src="metin-analizi/grafikler/masal_kelime_sikligi.png"
+                    alt="Masallardaki kelime sıklığı grafiği"
+                    loading="lazy">
+            </article>
+
+        </div>
+    </div>
+
+    <!-- Masalların karşılaştırılması -->
+    <div class="analiz-bolum">
+        <h3>Masalların Anatomisi</h3>
+
+        <p>
+            Masalların uzunluklarını ve sözcük
+            çeşitliliklerini karşılaştır.
+        </p>
+
+        <div class="analiz-grid">
+
+            <article class="analiz-kart">
+                <h4>Masalların Kelime Sayıları</h4>
+                <img
+                    src="metin-analizi/grafikler/masal_kelime_sayilari.png"
+                    alt="Masalların kelime sayıları grafiği"
+                    loading="lazy">
+            </article>
+
+            <article class="analiz-kart">
+                <h4>Kelime Çeşitliliği</h4>
+                <img
+                    src="metin-analizi/grafikler/masal_kelime_cesitliligi.png"
+                    alt="Masalların kelime çeşitliliği grafiği"
+                    loading="lazy">
+            </article>
+
+        </div>
+    </div>
+
+    <!-- Benzerlik analizi -->
+    <div class="analiz-bolum">
+        <h3>Masalların Ortak İzleri</h3>
+
+        <p>
+            Farklı masalların kelimeler üzerinden
+            birbirleriyle kurduğu ilişkileri keşfet.
+        </p>
+
+        <article class="analiz-kart analiz-genis">
+            <h4>Masallar Arası Benzerlik Haritası</h4>
+            <img
+                src="metin-analizi/grafikler/masal_benzerlik_haritasi.png"
+                alt="Masallar arası kosinüs benzerliği haritası"
+                loading="lazy">
+        </article>
+    </div>
+<!-- MASALA ÖZEL ETKİLEŞİMLİ ANALİZ -->
+
+<div class="analiz-bolum" id="masala-ozel-analiz">
+
+    <h3>Bir Masalın İzinde</h3>
+
+    <p>
+        Her masalın kendine özgü sözcük dünyası vardır.
+        Keşfetmek istediğin masalı seç ve kelimelerin
+        ardındaki izleri takip et.
+    </p>
+
+    <div class="masal-secim-alani">
+
+        <label for="analiz-masal-sec">
+            Keşfetmek istediğin masalı seç:
+        </label>
+
+        <select id="analiz-masal-sec">
+            <option value="1">Hüsnü Yusuf</option>
+            <option value="2">Öksüz Kız</option>
+            <option value="3">Zümrüdüanka</option>
+            <option value="4">Keloğlan ile Padişahın Kızı</option>
+            <option value="5">Dört Öğüt</option>
+            <option value="6">İnatçı Horoz</option>
+            <option value="7">Kurnaz Kurt</option>
+            <option value="8">Gökten Düşen Üç Elma</option>
+            <option value="9">Limon Kız</option>
+            <option value="10">Kabak Gelin</option>
+            <option value="11">Altın Saçlı Kız</option>
+            <option value="12">Keloğlan Hiç Alıyor</option>
+        </select>
+
+    </div>
+
+    <div class="ozel-analiz-panel">
+
+        <h4 id="analiz-masal-baslik">Hüsnü Yusuf</h4>
+
+        <div class="masal-istatistikler">
+
+            <div class="istatistik-kart">
+                <span id="analiz-kelime-sayisi">—</span>
+                <p>Toplam Kelime</p>
+            </div>
+
+            <div class="istatistik-kart">
+                <span id="analiz-benzersiz-kelime">—</span>
+                <p>Benzersiz Kelime</p>
+            </div>
+
+            <div class="istatistik-kart">
+                <span id="analiz-kelime-cesitliligi">—</span>
+                <p>Kelime Çeşitliliği</p>
+            </div>
+
+        </div>
+
+        <div class="analiz-kart">
+
+            <h4>Masalın Anahtar Kelimeleri</h4>
+
+            <div id="analiz-anahtar-kelimeler"
+                 class="anahtar-kelimeler">
+            </div>
+
+        </div>
+
+        <div class="analiz-kart">
+
+            <h4>Masalın Kelime Bulutu</h4>
+
+            <img
+                id="analiz-kelime-bulutu"
+                src="metin-analizi/kelime_bulutlari/masal_01.png"
+                alt="Hüsnü Yusuf kelime bulutu"
+                loading="lazy">
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MASALA ÖZEL ETKİLEŞİMLİ ANALİZ SONU -->
+    <p class="analiz-kaynak">
+        Bu bölümdeki görselleştirmeler Masal Atlası'nda
+        yer alan 12 Türk masalının Google Colab üzerinde
+        Python ile analiz edilmesi sonucunda oluşturulmuştur.
+    </p>
+
+</section>
+<!-- METİN ANALİZİ BÖLÜMÜ SONU -->
   </main>
 
 <script src="script.js"></script>
