@@ -906,3 +906,130 @@ document.getElementById("sonraki-masal")
 })();
 
 // MASALA ÖZEL ETKİLEŞİMLİ ANALİZ SONU
+
+/* ==================================
+   MASAL SÖZLÜĞÜ - TDK API
+   ================================== */
+
+(function () {
+
+    const form = document.getElementById("sozluk-form");
+    const input = document.getElementById("sozluk-kelime");
+    const buton = document.getElementById("sozluk-ara");
+    const sonuc = document.getElementById("sozluk-sonuc");
+
+    if (!form || !input || !buton || !sonuc) return;
+
+    async function kelimeAra(kelime) {
+
+        kelime = kelime.trim().toLocaleLowerCase("tr-TR");
+
+        if (!kelime || buton.disabled) return;
+
+        sonuc.hidden = false;
+        sonuc.textContent = "Kelimenin anlamı aranıyor...";
+
+        buton.disabled = true;
+        buton.textContent = "Aranıyor...";
+
+        const controller = new AbortController();
+
+        const zamanAsimi = setTimeout(() => {
+            controller.abort();
+        }, 15000);
+
+        try {
+
+            const adres =
+                "https://sozluk.gov.tr/gts?ara=" +
+                encodeURIComponent(kelime);
+
+            const yanit = await fetch(adres, {
+                signal: controller.signal
+            });
+
+            if (!yanit.ok) {
+                throw new Error("API bağlantı hatası");
+            }
+
+            const veri = await yanit.json();
+
+            sonuc.replaceChildren();
+
+            if (!Array.isArray(veri) || veri.length === 0) {
+
+                sonuc.textContent =
+                    "Bu kelime sözlükte bulunamadı. " +
+                    "Kelimenin yazılışını kontrol ederek tekrar deneyebilirsin.";
+
+                return;
+            }
+
+            veri.forEach(madde => {
+
+                const baslik = document.createElement("h3");
+
+                baslik.textContent = madde.madde || kelime;
+
+                sonuc.appendChild(baslik);
+
+                const anlamlar = document.createElement("ol");
+
+                (madde.anlamlarListe || []).forEach(anlam => {
+
+                    const satir = document.createElement("li");
+
+                    const turler = (anlam.ozelliklerListe || [])
+                        .map(ozellik => ozellik.tam_adi)
+                        .filter(Boolean);
+
+                    if (turler.length > 0) {
+
+                        const tur = document.createElement("span");
+
+                        tur.className = "sozluk-tur";
+                        tur.textContent = turler.join(", ");
+
+                        satir.appendChild(tur);
+                    }
+
+                    const aciklama = document.createElement("span");
+
+                    aciklama.textContent = anlam.anlam;
+
+                    satir.appendChild(aciklama);
+
+                    anlamlar.appendChild(satir);
+                });
+
+                sonuc.appendChild(anlamlar);
+            });
+
+        } catch (hata) {
+
+            sonuc.textContent =
+                hata.name === "AbortError"
+                    ? "Sözlük servisi zamanında yanıt vermedi. Lütfen tekrar dene."
+                    : "TDK sözlük servisine şu anda ulaşılamıyor. Lütfen daha sonra tekrar dene.";
+
+            console.error("TDK API hatası:", hata);
+
+        } finally {
+
+            clearTimeout(zamanAsimi);
+
+            buton.disabled = false;
+            buton.textContent = "Anlamını Bul";
+        }
+    }
+
+    form.addEventListener("submit", function (olay) {
+
+        olay.preventDefault();
+
+        kelimeAra(input.value);
+    });
+
+})();
+
+/* MASAL SÖZLÜĞÜ - TDK API SONU */

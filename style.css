@@ -935,3 +935,205 @@
 }
 
 /* MASALA ÖZEL ANALİZ TASARIMI SONU */
+
+/* ==================================
+   MASAL SÖZLÜĞÜ BÖLÜMÜ
+   ================================== */
+
+.masal-sozlugu {
+    background-color: #F1E4CA;
+    color: #763E40;
+    padding: 80px 24px;
+    font-family: Georgia, serif;
+}
+
+.sozluk-icerik {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 50px 40px;
+    border: 1px solid #B7955E;
+    outline: 1px solid #DDBB80;
+    outline-offset: 6px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.sozluk-susleme {
+    color: #B7955E;
+    font-size: 24px;
+    letter-spacing: 8px;
+    margin: 10px 0 20px;
+}
+
+.sozluk-ust-baslik {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #927345;
+    margin-bottom: 15px;
+}
+
+.masal-sozlugu h2 {
+    font-size: 42px;
+    font-weight: normal;
+    color: #763E40;
+    margin: 15px 0 20px;
+}
+
+.sozluk-aciklama {
+    max-width: 550px;
+    margin: 0 auto 35px;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.sozluk-arama {
+    display: flex;
+    gap: 12px;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+#sozluk-kelime {
+    flex: 1;
+    min-width: 0;
+    padding: 16px 20px;
+    background-color: #FCF7ED;
+    border: 1px solid #B7955E;
+    border-radius: 6px;
+    color: #763E40;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+#sozluk-kelime::placeholder {
+    color: #927C68;
+}
+
+#sozluk-kelime:focus {
+    outline: 2px solid #B7955E;
+    outline-offset: 2px;
+}
+
+#sozluk-ara {
+    background-color: #763E40;
+    color: #F1E4CA;
+    border: 1px solid #763E40;
+    border-radius: 6px;
+    padding: 16px 24px;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#sozluk-ara:hover {
+    background-color: #5C2E30;
+}
+
+#sozluk-ara:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.sozluk-ornekler {
+    font-size: 13px;
+    font-style: italic;
+    color: #927345;
+    margin: 15px 0 30px;
+}
+
+.sozluk-sonuc {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: #FCF7ED;
+    border: 1px solid #DDBB80;
+    border-radius: 8px;
+    text-align: left;
+    line-height: 1.8;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+}
+
+.sozluk-sonuc[hidden] {
+    display: none;
+}
+
+.sozluk-sonuc h3 {
+    color: #763E40;
+    font-size: 30px;
+    font-weight: normal;
+    margin: 0 0 10px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #DDBB80;
+}
+
+.sozluk-sonuc ol {
+    padding-left: 24px;
+    margin: 20px 0;
+}
+
+.sozluk-sonuc li {
+    margin-bottom: 14px;
+    font-size: 16px;
+}
+
+.sozluk-tur {
+    display: block;
+    color: #927345;
+    font-size: 13px;
+    font-style: italic;
+}
+
+.sozluk-kaynak {
+    color: #927345;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 30px;
+}
+
+.sozluk-hata {
+    color: #763E40;
+    text-align: center;
+}
+
+/* MASAL SÖZLÜĞÜ - MOBİL UYUM */
+
+@media (max-width: 600px) {
+
+    .masal-sozlugu {
+        padding: 50px 20px;
+    }
+
+    .sozluk-icerik {
+        padding: 30px 18px;
+    }
+
+    .masal-sozlugu h2 {
+        font-size: 32px;
+    }
+
+    .sozluk-aciklama {
+        font-size: 15px;
+    }
+
+    .sozluk-arama {
+        flex-direction: column;
+    }
+
+    #sozluk-kelime,
+    #sozluk-ara {
+        width: 100%;
+    }
+
+    .sozluk-sonuc {
+        padding: 20px;
+    }
+
+    .sozluk-ust-baslik {
+        letter-spacing: 2px;
+    }
+}
+
+/* MASAL SÖZLÜĞÜ BÖLÜMÜ SONU */
