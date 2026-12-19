@@ -687,9 +687,7 @@ limonKizCizimi.hidden = index !== 8;
 kabakGelinCizimi.hidden = index !== 9;
 altinSacliKizCizimi.hidden = index !== 10;
 keloglanHicAliyorCizimi.hidden = index !== 11;
-  kapak.hidden = true;
-  dizin.hidden = true;
-  okuma.hidden = false;
+sayfaGoster("okuma-ekrani");
 
   // İlk ve son masalda ilgili butonu pasifleştir
   document.getElementById("onceki-masal")
@@ -725,15 +723,12 @@ document.getElementById("sonraki-masal")
   });
 
 
-  // Masalların dizinine geri dön
-  document.getElementById("geri-butonu")
-    .addEventListener("click", function () {
-      okuma.hidden = true;
-      kapak.hidden = true;
-      dizin.hidden = false;
-
-      window.scrollTo(0, 0);
-    });
+// Masalların dizinine geri dön
+document.getElementById("geri-butonu")
+  .addEventListener("click", function () {
+    window.location.hash = "masallar";
+    sayfaGoster("masallar");
+  });
 
   // MASAL ARAMA ÖZELLİĞİ
 
@@ -919,12 +914,33 @@ document.getElementById("sonraki-masal")
     const sonuc = document.getElementById("sozluk-sonuc");
 
     if (!form || !input || !buton || !sonuc) return;
+// Masal sözlüğünü sıfırlama
+let aramaSurumu = 0;
 
+function sozluguSifirla() {
+  aramaSurumu++;
+  input.value = "";
+  sonuc.replaceChildren();
+  sonuc.hidden = true;
+}
+
+// Arama kutusu boşaldığında sonucu gizle
+input.addEventListener("input", function () {
+  if (input.value.trim() === "") {
+    sozluguSifirla();
+  }
+});
+
+// Sayfa değiştiğinde sözlüğü sıfırla
+window.addEventListener("hashchange", function () {
+  sozluguSifirla();
+});
     async function kelimeAra(kelime) {
 
         kelime = kelime.trim().toLocaleLowerCase("tr-TR");
 
         if (!kelime || buton.disabled) return;
+        const mevcutArama = ++aramaSurumu;
 
         sonuc.hidden = false;
         sonuc.textContent = "Kelimenin anlamı aranıyor...";
@@ -953,6 +969,8 @@ document.getElementById("sonraki-masal")
             }
 
             const veri = await yanit.json();
+
+            if (mevcutArama !== aramaSurumu) return;
 
             sonuc.replaceChildren();
 
@@ -1006,7 +1024,7 @@ document.getElementById("sonraki-masal")
             });
 
         } catch (hata) {
-
+if (mevcutArama !== aramaSurumu) return;
             sonuc.textContent =
                 hata.name === "AbortError"
                     ? "Sözlük servisi zamanında yanıt vermedi. Lütfen tekrar dene."
@@ -1033,3 +1051,55 @@ document.getElementById("sonraki-masal")
 })();
 
 /* MASAL SÖZLÜĞÜ - TDK API SONU */
+
+// SAYFALAR ARASI GEÇİŞ SİSTEMİ
+
+function sayfaGoster(sayfaId) {
+  const sayfalar = [
+    "ana-sayfa",
+    "masallar",
+    "okuma-ekrani",
+    "masal-analizi",
+    "masal-sozlugu"
+  ];
+
+  sayfalar.forEach(function (id) {
+    document.getElementById(id).hidden = id !== sayfaId;
+  });
+
+  const navigasyon = document.getElementById("ana-navigasyon");
+
+  navigasyon.hidden = sayfaId === "ana-sayfa";
+
+  document.querySelectorAll(".nav-baglantilar a").forEach(function (link) {
+    const hedef = link.getAttribute("href");
+    link.classList.toggle(
+      "aktif",
+      hedef === "#" + sayfaId ||
+      (hedef === "#" && sayfaId === "ana-sayfa") ||
+      (hedef === "#masallar" && sayfaId === "okuma-ekrani")
+    );
+  });
+
+  window.scrollTo(0, 0);
+}
+
+function adresiKontrolEt() {
+  const hedef = window.location.hash.substring(1);
+
+  const gecerliSayfalar = [
+    "masallar",
+    "masal-analizi",
+    "masal-sozlugu"
+  ];
+
+  sayfaGoster(
+    gecerliSayfalar.includes(hedef) ? hedef : "ana-sayfa"
+  );
+}
+
+window.addEventListener("hashchange", adresiKontrolEt);
+
+adresiKontrolEt();
+
+// SAYFALAR ARASI GEÇİŞ SİSTEMİ SONU

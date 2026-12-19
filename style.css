@@ -1137,3 +1137,187 @@
 }
 
 /* MASAL SÖZLÜĞÜ BÖLÜMÜ SONU */
+
+/* ANA SAYFA KEŞİF MENÜSÜ */
+
+.kapak-menu {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: 85%;
+    max-width: 800px;
+    margin: 40px auto 0;
+}
+
+.kapak-menu-kart {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 25px 15px;
+    min-height: 150px;
+    box-sizing: border-box;
+    border: 1px solid #DDBB80;
+    border-radius: 5px;
+    background: rgba(241, 228, 202, 0.04);
+    color: #F1E4CA;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.kapak-menu-kart svg {
+    position: static;
+    display: block;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    color: #DDBB80;
+}
+
+.kapak-menu-baslik {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    color: #F1E4CA;
+}
+
+.kapak-menu-aciklama {
+    font-family: Georgia, serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #DDBB80;
+}
+
+.kapak-menu-kart:hover,
+.kapak-menu-kart:focus-visible {
+    background: rgba(221, 187, 128, 0.12);
+    border-color: #F1E4CA;
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* MOBİL UYUM */
+
+@media (max-width: 700px) {
+
+    .kapak-menu {
+        grid-template-columns: 1fr;
+        max-width: 300px;
+        gap: 12px;
+        margin-top: 25px;
+    }
+
+    .kapak-menu-kart {
+        min-height: 110px;
+        padding: 15px;
+        gap: 8px;
+    }
+
+    .kapak-menu-kart svg {
+        width: 26px;
+        height: 26px;
+    }
+
+    .kapak-menu-baslik {
+        font-size: 17px;
+    }
+}
+
+/* ANA SAYFA KEŞİF MENÜSÜ SONU */
+
+/* ORTAK NAVİGASYON MENÜSÜ */
+
+.ana-navigasyon {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 22px 6%;
+    background: #763E40;
+    border-bottom: 1px solid #DDBB80;
+    font-family: Georgia, serif;
+    box-sizing: border-box;
+}
+
+/* Ana sayfada navigasyonu gizle */
+
+.ana-navigasyon[hidden] {
+    display: none;
+}
+
+.nav-logo {
+    font-size: 23px;
+    color: #F1E4CA;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nav-baglantilar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+}
+
+.nav-baglantilar a {
+    position: relative;
+    padding: 8px 0;
+    color: #F1E4CA;
+    font-size: 15px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.nav-baglantilar a:hover {
+    color: #DDBB80;
+}
+
+.nav-baglantilar a.aktif {
+    color: #DDBB80;
+    border-bottom: 1px solid #DDBB80;
+}
+
+/* MOBİL UYUM */
+
+@media (max-width: 800px) {
+
+    .ana-navigasyon {
+        flex-direction: column;
+        gap: 12px;
+        padding: 18px 5%;
+    }
+
+    .nav-logo {
+        font-size: 21px;
+    }
+
+    .nav-baglantilar {
+        flex-wrap: wrap;
+        gap: 10px 18px;
+    }
+
+    .nav-baglantilar a {
+        font-size: 13px;
+    }
+}
+
+/* ORTAK NAVİGASYON MENÜSÜ SONU */
+
+/* SAYFALAR ARASI GEÇİŞ SİSTEMİ */
+
+#ana-sayfa[hidden],
+#masallar[hidden],
+#okuma-ekrani[hidden],
+#masal-analizi[hidden],
+#masal-sozlugu[hidden],
+#ana-navigasyon[hidden] {
+    display: none !important;
+}
+
+/* SAYFALAR ARASI GEÇİŞ SİSTEMİ SONU */
